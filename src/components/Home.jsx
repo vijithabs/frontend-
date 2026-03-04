@@ -1,3 +1,4 @@
+import axios from 'axios'
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -5,25 +6,44 @@ function Home() {
 
     const [book, setBook] = useState([])
 
-
     useEffect(() => {
 
+        const getBooks = async () => {
+            try {
 
+                const token = localStorage.getItem("token")
+                
 
-        fetch('http://localhost:3000/book/read')
-            .then((res) => {
-                return res.json()
-            }).then((data) => {
-                console.log(data);
-                setBook(data.data)
-            })
+                if (!token) {
+                    console.log("no token found");
+                    return;
+
+                }
+                const res = await axios.get("http://localhost:3000/book/read",
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                )
+
+                console.log(res.data)
+                setBook(res.data.data)
+
+            } catch (err) {
+                console.log(err)
+            }
+        }
+
+        getBooks()
+
     }, [])
 
 
     return (
 
         <>
-           
+
             <Link to={'/create'}>
                 <button style={{ margin: "30px" }}>Add Data</button>
             </Link>
@@ -33,14 +53,14 @@ function Home() {
                     return (
 
                         <div style={{
-                            border: '2px solid ',
+                            border: '2px solid black ',
                             borderRadius: '8px',
-                            borderWidth: '30px',
+                            // borderWidth: '30px',
                             padding: '10px',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            textAlign: 'bottom'
+
 
                         }} key={object._id}>
 
@@ -52,6 +72,7 @@ function Home() {
                                 <h3 style={{ color: 'red' }}>{object.author}</h3>
 
                             </Link>
+
                         </div >
                     )
                 })

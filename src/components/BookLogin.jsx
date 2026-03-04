@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from "react-router-dom";
-import axios from "axios"
+import axios from "axios";
+
 
 function BookLogin(props) {
 
@@ -24,8 +25,10 @@ function BookLogin(props) {
             return
         }
         try {
-            const res = await axios.post('http://localhost:3000/login', { email, password })
+            const res = await axios.post('http://localhost:3000/login',
+                { email, password })
             console.log('====>', res);
+            localStorage.setItem('token', res.data.token)
             props.setUser(res.data.data)
             navigate("/")
         } catch (err) {

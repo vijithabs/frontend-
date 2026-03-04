@@ -19,8 +19,8 @@ function BookDetails() {
                 console.log(res.data.data);
 
                 setBook(res.data.data)
-            } catch (err) {
-                console.log(err)
+            } catch (error) {
+                console.log(error)
                 setError("Failed to load book details")
             }
         }
@@ -28,11 +28,12 @@ function BookDetails() {
         getData()
 
 
-    }, [])
+    }, [id])
 
 
     if (!book) {
-        return <h1>LOADING</h1>
+        <h2>LOADING...</h2>
+        return;
     }
 
 
