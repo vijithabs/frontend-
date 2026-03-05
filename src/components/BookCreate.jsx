@@ -25,7 +25,11 @@ function BookCreate() {
             formData.append("description", description)
             formData.append("image", file)
 
-            const res = await axios.post('http://localhost:3000/book', formData)
+            const res = await axios.post('http://localhost:3000/book', formData, {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            })
             console.log(res.data);
             navigate("/")
 
@@ -77,20 +81,25 @@ function BookCreate() {
 
     return (
         <>
-            <div style={{ padding: "50px" }}>
 
-                <input type="text" placeholder="Author" onChange={(event) => setAuthor(event.target.value)} /> <br /> <br />
-                <input type="text" placeholder="Title" onChange={(event) => setTitle(event.target.value)} /><br /> <br />
-                <input type="text" placeholder="Description" onChange={(event) => setDescription(event.target.value)} /><br /> <br />
-                <input type="file" accept='image/*' onChange={(event) => setFile(event.target.files[0])} /><br /> <br />
+            <div className="flex justify-center items-center h-screen  bg-gray-200">
+                <div className='flex flex-col p-8 w-75 border  rounded-2xl shadow-1g bg-linear-to-r from-purple-100 to-pink-200'>
 
-                <p style={{ color: "red" }}>{error}</p>
+                    <input type="text" placeholder="Author" className='border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400' onChange={(event) => setAuthor(event.target.value)} /> <br /> <br />
+                    <input type="text" placeholder="Title" className='border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400' onChange={(event) => setTitle(event.target.value)} /><br /> <br />
+                    <input type="text" placeholder="Description" className='border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400' onChange={(event) => setDescription(event.target.value)} /><br /> <br />
+                    <input type="file" accept='image/*' className='border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400' onChange={(event) => setFile(event.target.files[0])} /><br /> <br />
 
-                <button onClick={handleSubmit}>Send Data</button>
+                    <p style={{ color: "red" }}>{error}</p>
+
+                    <button
+                        className='bg-purple-600 text-white p-2 rounded hover:bg-purple-500 transition'
+                        onClick={handleSubmit}>Send Data</button>
 
 
 
-            </div>
+                </div>
+            </div >
         </>
     )
 }

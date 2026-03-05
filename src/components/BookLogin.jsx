@@ -45,23 +45,26 @@ function BookLogin(props) {
 
     return (
         <>
+            <div className="flex justify-center items-center h-screen bg-linear-to-r from-blue-500 to-purple-600">
+                <div className='flex flex-col p-10 w-75 border  bg-white/40 rounded-2xl shadow-1g  gap-3'>
+                    <h2 className='text-center text-2xl font-bold m-4 '>Login Page</h2>
 
-            <div style={{ padding: "50px" }}>
-                <h2 style={{
-                    color: "green",
-                    fontSize: '30px'
-                }}>Login Page</h2>
-                <input type="text" placeholder="Email" onChange={(event) => setEmail(event.target.value)} /> <br /> <br />
-                <input type="text" placeholder="Password" onChange={(event) => setPassword(event.target.value)} /><br /> <br />
+                    <input type="text" placeholder="Email" className='border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400' onChange={(event) => setEmail(event.target.value)} /> <br /> <br />
+                    <input type="text" placeholder="Password" className='border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400' onChange={(event) => setPassword(event.target.value)} /> <br /> <br />
 
 
-                <p style={{ color: "red" }}>{error}</p>
+                    <p className='text-red-500'>{error}</p>
 
-                <button onClick={handleLogin}>Login</button>
+                    <button
+                        className='bg-blue-800 text-white p-2 rounded hover:bg-blue-600 transition'
+                        onClick={handleLogin}>Login</button>
+
+                    
 
 
 
-            </div>
+                </div >
+            </div >
         </>
     )
 }

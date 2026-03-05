@@ -1,10 +1,11 @@
 import axios from 'axios'
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import SkeletonLoader from './SkeletonLoader'
 
 function Home() {
 
-    const [book, setBook] = useState([])
+    const [book, setBook] = useState(null)
 
     useEffect(() => {
 
@@ -12,7 +13,7 @@ function Home() {
             try {
 
                 const token = localStorage.getItem("token")
-                
+
 
                 if (!token) {
                     console.log("no token found");
@@ -39,45 +40,54 @@ function Home() {
 
     }, [])
 
+    if (!book) {
+
+
+        return (
+            <div className='flex flex-wrap gap-3 justify-center'>
+                {
+                    Array(6).fill().map((_, index) => (
+                        <SkeletonLoader />
+                    ))
+                }
+            </div>
+
+        );
+    }
+
 
     return (
 
         <>
 
             <Link to={'/create'}>
-                <button style={{ margin: "30px" }}>Add Data</button>
+                <button className='bg-red-500 fixed bottom-5 right-5 text-white p-2 rounded hover:bg-red-600 transition m-4'>Add Data</button>
             </Link>
             <br />
-            {
-                book?.map((object) => {
-                    return (
-
-                        <div style={{
-                            border: '2px solid black ',
-                            borderRadius: '8px',
-                            // borderWidth: '30px',
-                            padding: '10px',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
+            <div className='flex gap-3 flex-wrap justify-center'>
+                {
+                    book?.map((object) => {
+                        return (
 
 
-                        }} key={object._id}>
+                            <div className='"bg-white shadow-lg rounded-xl p-6 w-80 flex flex-col items-center gap-4 hover:bg-gray-200 ' key={object._id}>
 
-                            <Link to={`/details/${object._id}`} >
-                                <img
-                                    src={object.imgURL.startsWith('http') ? object.imgURL : `http://localhost:3000/uploads/${object.imgURL}`}
-                                    alt="" width={100}
-                                />
-                                <h3 style={{ color: 'red' }}>{object.author}</h3>
+                                <Link to={`/details/${object._id}`} >
+                                    <img
 
-                            </Link>
+                                        src={object.imgURL.startsWith('http') ? object.imgURL : `http://localhost:3000/uploads/${object.imgURL}`}
+                                        alt="" width={100}
+                                    />
+                                    <h3>{object.author}</h3>
 
-                        </div >
-                    )
-                })
+                                </Link>
 
-            }
+                            </div >
+                        )
+                    })
+
+                }
+            </div>
 
 
 
