@@ -1,10 +1,12 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, createContext } from 'react'
 import Home from './components/Home'
 import BookCreate from './components/BookCreate'
 import BookDetails from './components/BookDetails'
 import BookLogin from './components/BookLogin'
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import Header from './components/Header'
+
+export let BookContext = createContext()
 
 function App() {
 
@@ -24,21 +26,23 @@ function App() {
 
   return (
     <>
+      <BookContext.Provider value={{ user, setUser }}>
+        {
+          location.pathname !== "/login" &&
+          <Header />
+        }
 
-      {
-        location.pathname !== "/login" &&
-        <Header user={user} setUser={setUser} />
-      }
 
 
+        <Routes>
+          <Route path='/' element={<Home />} />
+          <Route path='/login' element={<BookLogin />} />
+          <Route path='/create' element={<BookCreate />} />
+          <Route path="/details/:id" element={<BookDetails />} />
 
-      <Routes>
-        <Route path='/' element={<Home />} />
-        <Route path='/login' element={<BookLogin user={user} setUser={setUser} />} />
-        <Route path='/create' element={<BookCreate />} />
-        <Route path="/details/:id" element={<BookDetails />} />
+        </Routes>
 
-      </Routes>
+      </BookContext.Provider >
 
     </>
 

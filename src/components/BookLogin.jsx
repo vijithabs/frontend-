@@ -1,11 +1,12 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useContext } from 'react'
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { BookContext } from '../App';
 
 
-function BookLogin(props) {
+function BookLogin() {
 
-    console.log(props);
+    const { user, setUser } = useContext(BookContext)
 
 
 
@@ -29,7 +30,7 @@ function BookLogin(props) {
                 { email, password })
             console.log('====>', res);
             localStorage.setItem('token', res.data.token)
-            props.setUser(res.data.data)
+            setUser(res.data.data)
             navigate("/")
         } catch (err) {
             console.log(err);
@@ -59,7 +60,7 @@ function BookLogin(props) {
                         className='bg-blue-800 text-white p-2 rounded hover:bg-blue-600 transition'
                         onClick={handleLogin}>Login</button>
 
-                    
+
 
 
 
